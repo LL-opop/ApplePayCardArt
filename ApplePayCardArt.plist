@@ -1,0 +1,1 @@
+{ Filter = { Bundles = ( "com.apple.Passbook", "com.apple.PassbookUIService", "com.apple.PassbookUISceneService" ); }; }
