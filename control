@@ -1,8 +1,9 @@
 Package: com.llopop.applepaycardart
 Name: ApplePayCardArt
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm64
-Description: 自定义 Apple Pay / iOS 钱包卡面插件（支持一卡一皮肤、双指轻点相册选图、仅换背景保留原卡号尾号与全覆盖模式）
+Description: Customize Apple Pay & Wallet card artwork with a two-finger tap photo picker, per-card skins, and background-only mode preserving card suffix.
+Homepage: https://github.com/LL-opop/ApplePayCardArt
 Maintainer: LL-opop
 Author: LL-opop
 Section: Tweaks

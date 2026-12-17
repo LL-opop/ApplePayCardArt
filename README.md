@@ -1,6 +1,8 @@
 # ApplePayCardArt
 
-一款面向 iOS Rootless（无根越狱）环境的开源 Apple Pay / 钱包自定义卡面插件。支持在系统「钱包」App 内直接通过**双指轻点卡面**呼出相册换图，实现“一卡一皮肤”，并同步生效于双击侧边键弹出的 Apple Pay 刷卡界面。
+> **English Summary**: Open-source iOS 15+ Rootless (`iphoneos-arm64`) tweak to customize Apple Pay & Wallet card artwork. Two-finger tap any card in the Wallet app to pick a photo via `PHPickerViewController`, configure per-card skins, and toggle between **Full Overlay** and **Background-Only** mode (preserving the original card suffix). Visual-only UI overlay; never touches payment credentials or transactions.
+
+一款面向 iOS Rootless（无根越狱）环境的开源 Apple Pay / 钱包自定义卡面插件。支持在系统「钱包」App 内直接通过**双指轻点卡面**呼出相册换图，实现“一卡一皮肤”，自动适配中英文界面，并同步生效于双击侧边键弹出的 Apple Pay 刷卡界面。
 
 > [!WARNING]
 > **免责声明**：本项目完全开源，仅用于 iOS 逆向工程与 Theos/Logos 插件开发技术学习与交流。插件仅修改本地界面渲染图层，不触碰任何支付凭证、卡号数据或 Apple Pay 交易流程。

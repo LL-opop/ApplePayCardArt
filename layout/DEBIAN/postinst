@@ -1,5 +1,6 @@
 #!/bin/sh
-# 安装插件时提前建好共享目录并放开权限，让钱包 App 和双击电源键弹出的 Apple Pay 进程都能读取同一份卡面图片
+# 安装插件时提前建好共享目录并设置 mobile 用户读写权限，让钱包 App 和 Apple Pay 弹窗安全共享卡面图片
 mkdir -p /var/jb/var/mobile/ApplePayCardArt
-chmod 0777 /var/jb/var/mobile/ApplePayCardArt
+chown mobile:mobile /var/jb/var/mobile/ApplePayCardArt
+chmod 0755 /var/jb/var/mobile/ApplePayCardArt
 exit 0

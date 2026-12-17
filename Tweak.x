@@ -51,6 +51,16 @@
 - (void)apca_refreshArt;
 @end
 
+// 根据系统首选语言自动切换中文/英文界面文案（方便国际公共源审核与全球用户使用）
+static BOOL apca_isChineseLocale(void) {
+    NSString *lang = [NSLocale preferredLanguages].firstObject;
+    return ([lang isKindOfClass:[NSString class]] && [lang hasPrefix:@"zh"]);
+}
+
+static inline NSString *apca_L(NSString *zh, NSString *en) {
+    return apca_isChineseLocale() ? zh : en;
+}
+
 // 定义一个唯一的 View Tag（952701），方便以后精准找到我们贴上去的自定义卡面 UIImageView
 static const NSInteger kAPCAOverlayTag = 952701;
 // 定义唯一的 Label Tag（952702），用于在“仅换背景模式”下补充显示原生卡号后四位（•••• 1234）
@@ -315,7 +325,7 @@ static NSString *apca_safeCardIDFromFaceView(PKPassFrontFaceView *faceView, NSSt
         } @catch (NSException *exception) {
             title = nil;
         }
-        *outCardTitle = title.length > 0 ? title : @"Apple Pay 卡片";
+        *outCardTitle = title.length > 0 ? title : apca_L(@"Apple Pay 卡片", @"Apple Pay Card");
     }
 
     // 提取并清洗 uniqueID
@@ -663,23 +673,28 @@ static UIViewController *apca_nearestViewController(UIView *view) {
 
     // 读取当前是否开启了“仅换背景”模式
     BOOL bgOnly = apca_isBackgroundOnlyMode(safeID);
-    NSString *modeDesc = bgOnly ? @"当前：仅换背景（保留原文字）" : @"当前：全覆盖（纯自定义图片）";
+    NSString *modeDesc = bgOnly
+        ? apca_L(@"当前：仅换背景（保留原文字）", @"Mode: Background Only (keeps card info)")
+        : apca_L(@"当前：全覆盖（纯自定义图片）", @"Mode: Full Overlay (clean custom art)");
 
     // 创建底部 ActionSheet 弹窗
+    NSString *sheetTitle = [NSString stringWithFormat:apca_L(@"自定义卡面：%@", @"Customize Card Art: %@"), cardTitle];
     UIAlertController *sheet = [UIAlertController
-        alertControllerWithTitle:[NSString stringWithFormat:@"自定义卡面：%@", cardTitle]
+        alertControllerWithTitle:sheetTitle
                          message:modeDesc
                   preferredStyle:UIAlertControllerStyleActionSheet];
 
     // 选项 1：从系统相册选择新卡面
-    [sheet addAction:[UIAlertAction actionWithTitle:@"📷 从相册选择新卡面"
+    [sheet addAction:[UIAlertAction actionWithTitle:apca_L(@"📷 从相册选择新卡面", @"Choose Photo from Library")
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *action) {
         [self openPhotoPicker];
     }]];
 
     // 选项 2：在“全覆盖”和“仅换背景”两种显示模式间切换
-    NSString *toggleTitle = bgOnly ? @"🖼 切换为：全覆盖卡面（隐藏原银行Logo）" : @"🎨 切换为：仅换背景（保留卡号/余额）";
+    NSString *toggleTitle = bgOnly
+        ? apca_L(@"🖼 切换为：全覆盖卡面（隐藏原银行Logo）", @"Switch to Full Overlay Mode")
+        : apca_L(@"🎨 切换为：仅换背景（保留卡号/余额）", @"Switch to Background-Only Mode");
     [sheet addAction:[UIAlertAction actionWithTitle:toggleTitle
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *action) {
@@ -689,7 +704,7 @@ static UIViewController *apca_nearestViewController(UIView *view) {
     }]];
 
     // 选项 3：删除当前卡的自定义图片，恢复系统默认卡面
-    [sheet addAction:[UIAlertAction actionWithTitle:@"🔄 恢复默认卡面"
+    [sheet addAction:[UIAlertAction actionWithTitle:apca_L(@"🔄 恢复默认卡面", @"Reset to Default Artwork")
                                               style:UIAlertActionStyleDestructive
                                             handler:^(UIAlertAction *action) {
         apca_removeImageForCardID(safeID);
@@ -697,7 +712,7 @@ static UIViewController *apca_nearestViewController(UIView *view) {
     }]];
 
     // 选项 4：取消
-    [sheet addAction:[UIAlertAction actionWithTitle:@"取消"
+    [sheet addAction:[UIAlertAction actionWithTitle:apca_L(@"取消", @"Cancel")
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
 
@@ -757,10 +772,10 @@ static UIViewController *apca_nearestViewController(UIView *view) {
                 } else if (self.presenterVC) {
                     // 如果极少见情况下读写失败，给用户一个明确提示
                     UIAlertController *errAlert = [UIAlertController
-                        alertControllerWithTitle:@"保存失败"
-                                         message:@"无法写入卡面图片目录，请检查越狱文件权限。"
+                        alertControllerWithTitle:apca_L(@"保存失败", @"Save Failed")
+                                         message:apca_L(@"无法写入卡面图片目录，请检查越狱文件权限。", @"Unable to write card artwork directory. Please check file permissions.")
                                   preferredStyle:UIAlertControllerStyleAlert];
-                    [errAlert addAction:[UIAlertAction actionWithTitle:@"好" style:UIAlertActionStyleDefault handler:nil]];
+                    [errAlert addAction:[UIAlertAction actionWithTitle:apca_L(@"好", @"OK") style:UIAlertActionStyleDefault handler:nil]];
                     [self.presenterVC presentViewController:errAlert animated:YES completion:nil];
                 }
             });
