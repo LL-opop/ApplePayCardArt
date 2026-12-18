@@ -77,4 +77,4 @@ killall Passbook PassbookUIService PassbookUISceneService 2>/dev/null || true
 
 ## 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目基于 [GNU GPL-3.0 License](LICENSE) 开源。任何二次修改与再分发必须同样遵循 GPL-3.0 协议开源并保留原作者署名。
